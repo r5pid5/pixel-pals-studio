@@ -3,7 +3,7 @@ import {poseSocial,socialMotionNames} from './social-motion.js';
 import {poseSleep,sleepMotionNames} from './sleep-motion.js';
 import {poseChristmas,christmasMotionNames,christmasMotions,resetChristmasMotion} from './christmas-motion.js';
 export const motionNames={float:'둥실둥실',wave:'안녕, 친구',dance:'살랑 춤',walk:'총총 걷기',spin:'빙글빙글',hop:'폴짝폴짝',bob:'고개 까딱',sway:'좌우 살랑',peek:'두리번두리번',stretch:'기지개',flutter:'파닥파닥',retro:'레트로 뚝딱',...socialMotionNames,...sleepMotionNames,...iceCreamMotionNames,...christmasMotionNames,still:'멈춰 있기'};
-export const motionSymbols={float:'☁',wave:'✋',dance:'♫',walk:'⌁',spin:'↻',hop:'⌃',bob:'◡',sway:'≈',peek:'◉',stretch:'↟',flutter:'⋈',retro:'▣',picnicDrink:'☕',picnicEat:'◉',picnicChat:'♧',readTogether:'▤',guitarPlay:'♫',laptopWork:'▰',highFive:'✋',toast:'♬',musicListen:'♪',syringeHold:'♢',sleepSprawl:'☘',sleepProne:'☾',iceCream:'🍦',snowDay:'❄',santaJingle:'🔔',treeTwinkle:'🎄',giftHop:'🎁',still:'Ⅱ'};
+export const motionSymbols={float:'☁',wave:'✋',dance:'♫',walk:'⌁',spin:'↻',hop:'⌃',bob:'◡',sway:'≈',peek:'◉',stretch:'↟',flutter:'⋈',retro:'▣',picnicDrink:'☕',picnicEat:'◉',picnicChat:'♧',readTogether:'▤',guitarPlay:'♫',laptopWork:'▰',highFive:'✋',toast:'♬',musicListen:'♪',syringeHold:'♢',sleepSprawl:'☘',sleepProne:'☾',iceCream:'🍦',snowDay:'❄',santaJingle:'🔔',treeTwinkle:'🎄',giftHop:'🎁',snowDuck:'🦆',treeDecorate:'🌲',snowAngel:'👼',snowballFight:'🌨',snowmanBuild:'⛄',giftExchange:'💝',still:'Ⅱ'};
 export function poseMotion(a,motion,time,speed=1){
  if(motion!=='iceCream')resetIceCreamMotion(a);
  if(!christmasMotions.has(motion))resetChristmasMotion(a);

@@ -4,6 +4,8 @@ import {faceTexture} from './face.js';
 
 export const sleepMotionNames={sleepSprawl:'풀밭 · 대자로 자기',sleepProne:'풀밭 · 엎드려 자기'};
 export const sleepMotions=new Set(Object.keys(sleepMotionNames));
+// Motions framed from above because the character lies on the ground.
+export const lyingMotions=new Set([...sleepMotions,'snowAngel']);
 const cache=new WeakMap(),axisX=new T.Vector3(1,0,0),axisY=new T.Vector3(0,1,0);
 
 // One colored mesh for the turf, short edge blades and tiny daisies. No
@@ -113,8 +115,7 @@ function fit(a){
  for(let i=0;i<points.length;i+=2)radius=Math.max(radius,Math.hypot(points[i]-x,points[i+1]-z));
  return{lift:.042-box.min.y,x,z,radius:radius+.20,headMin,bodyMin};
 }
-export function poseSleep(a,motion,t){
- if(!sleepMotions.has(motion)){resetSleepMotion(a);return false;}
+function lie(a,motion,t){
  const e=entry(a),s=a.root.userData.pixelPals.state,key=motion+JSON.stringify(s.accessoryTransforms??{});
  const tail=a.root.getObjectByName('Accessory-tail');if(tail){e.tail??={node:tail,quaternion:tail.quaternion.clone()};tail.quaternion.copy(e.tail.quaternion).multiply(new T.Quaternion().setFromAxisAngle(axisX,motion==='sleepProne'?-Math.PI/2:Math.PI/2));}
  if(a.dessertBase)a.dessertBase.visible=false;
@@ -124,7 +125,15 @@ export function poseSleep(a,motion,t){
   basePose(a,motion,0);const rest=fit(a),headLift=Math.max(0,rest.bodyMin-rest.headMin);
   basePose(a,motion,0,headLift);const tuck=neckTuck(a);basePose(a,motion,0,headLift,tuck);e.fits.set(key,{...fit(a),headLift,tuck});
  }
- const f=e.fits.get(key);basePose(a,motion,t,f.headLift,f.tuck);a.bones[1].position.y+=f.lift;
- e.grass.position.set(f.x,0,f.z);e.grass.scale.set(f.radius,1,f.radius);e.grass.visible=!a.sharedGrass;e.footprint=f;
+ const f=e.fits.get(key);basePose(a,motion,t,f.headLift,f.tuck);a.bones[1].position.y+=f.lift;e.footprint=f;
+ return{e,f,s};
+}
+export function poseSleep(a,motion,t){
+ if(!sleepMotions.has(motion)){resetSleepMotion(a);return false;}
+ const{e,f,s}=lie(a,motion,t);
+ e.grass.position.set(f.x,0,f.z);e.grass.scale.set(f.radius,1,f.radius);e.grass.visible=!a.sharedGrass;
  sleepingFace(a,e,s);a.root.updateMatrixWorld(true);return true;
 }
+// Winter motions lie on the back awake, on snow instead of grass. The ground
+// fit is the one the sprawled nap already measured.
+export function lieOnBack(a,t){const{e,f}=lie(a,'sleepSprawl',t);e.grass.visible=false;a.root.updateMatrixWorld(true);return f;}
