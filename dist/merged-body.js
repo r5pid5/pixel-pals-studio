@@ -4,7 +4,7 @@ const cache=new Map();
 // Combine vertices in their original bind coordinates. No simplification.
 export function mergedBody(s,separateArms=false){
  const coverage=!s.clothing||s.clothing==='none'?'none':['tee','raglan','uniform','overalls','sailor','apron'].includes(s.clothing)?'short':'long';
- const trouserCoverage=s.clothing==='uniform'?'short':['pajamas','spacesuit','suit','prison','overalls'].includes(s.clothing)?'long':'none';
+ const trouserCoverage=s.clothing==='uniform'?'short':['pajamas','spacesuit','suit','prison','overalls','santa'].includes(s.clothing)?'long':'none';
  const key=[s.detail,s.body,s.legs,coverage,trouserCoverage,separateArms].join('|');if(cache.has(key)){const g=cache.get(key);cache.delete(key);cache.set(key,g);return g.clone();}
  const out=new T.BufferGeometry(),arrays={},groups=[];let offset=0;
  for(const key of[3,12,15,8,10]){let g=bodyGeometry(key,s);if(g.index){const old=g;g=g.toNonIndexed();old.dispose();}for(const[name,attribute]of Object.entries(g.attributes)){(arrays[name]??=[]).push(attribute.array);}groups.push({start:offset,count:g.attributes.position.count,materialIndex:separateArms&&[8,10].includes(key)?1:0});offset+=g.attributes.position.count;g.dispose();}

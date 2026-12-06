@@ -96,9 +96,9 @@ export function addClothing(root,bones,s,skeleton,origin,surface){
  }
  for(const arm of surfaceFit.arms){
   const short=['tee','raglan','uniform','overalls','sailor','apron'].includes(kind),center=arm.start.clone().addScaledVector(arm.axis,arm.end-(short?.002:.025)),rotation=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),arm.axis),profile=short?[[arm.radius+.010,-.018],[arm.radius+.010,.012],[arm.radius-.007,.012],[arm.radius-.007,-.018],[arm.radius+.010,-.018]]:[[arm.radius+.006,-.031],[.106,.030],[.093,.030],[arm.radius-.010,-.031],[arm.radius+.006,-.031]],cuff=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),32);
-  cuff.applyQuaternion(rotation);cuff.translate(...center.toArray());skinned(cuff,['raglan','suit','pajamas','spacesuit','varsity','prison'].includes(kind)?secondary:primary,'GarmentCuff',arm.side===1?'arm-left':'arm-right');
+  cuff.applyQuaternion(rotation);cuff.translate(...center.toArray());skinned(cuff,['raglan','suit','pajamas','spacesuit','varsity','prison','santa'].includes(kind)?secondary:primary,'GarmentCuff',arm.side===1?'arm-left':'arm-right');
  }
- if(['pajamas','spacesuit','suit','uniform','prison','overalls'].includes(kind)){
+ if(['pajamas','spacesuit','suit','uniform','prison','overalls','santa'].includes(kind)){
   const waist=radiusAt(kind==='overalls'?.455:.47)+(kind==='overalls'?.013:-.012);
   const trousers=trouserSurface(s,kind,waist,radiusAt);if(kind==='overalls')pantsFront=trouserFront(trousers);
   skinned(trousers,kind==='prison'?[primary,secondary]:kind==='uniform'?secondary:primary,kind==='overalls'?'OverallShell':'GarmentTrousers','trousers');
@@ -203,6 +203,13 @@ export function addClothing(root,bones,s,skeleton,origin,surface){
   for(const y of[.69,.54,.39])button(.018,y,secondary,.014);
   patch([[-.177,.746],[-.145,.746],[-.145,.639],[-.074,.639],[-.074,.612],[-.177,.612]],secondary,'VarsityLetter',.003);
   for(const y of[.241,.264])ring(y,radiusAt(y),secondary,.007);
+ }
+ if(kind==='santa'){
+  // Fur placket, collar and hem over a red jacket, closed by a belt and buckle.
+  patch([[-.034,.895],[.034,.895],[.034,.24],[-.034,.24]],secondary,'FrontPlacket');
+  ring(.905,radiusAt(.905)+.004,secondary,.024);ring(.238,radiusAt(.238)+.004,secondary,.026);
+  ring(.47,radiusAt(.47)+.003,trim,.017);
+  const buckle=[[-.045,.505],[0,.505],[.045,.505],[.045,.47],[.045,.435],[0,.435],[-.045,.435],[-.045,.47],[-.045,.505]].map(([x,y])=>[x,y,front(x*s.body,y,.030)]);tube(buckle,metal,.008,'SantaBuckle');
  }
  if(['hoodie','raincoat'].includes(kind)){
   const folded=lathe([[.16,.82],[.21,.82],[.265,.862],[.25,.913],[.175,.943],[.15,.905],[.16,.82]]);folded.scale(s.body,1,.8);folded.translate(0,shift,-.045);skinned(folded,primary,'FoldedHood','chest');

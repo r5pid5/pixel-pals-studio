@@ -10,7 +10,7 @@ export function garmentSurface(s,kind,hem){
  const cacheKey=[kind,s.body,s.legs,hem].join('|');
  if(cache.has(cacheKey)){const value=cache.get(cacheKey);cache.delete(cacheKey);cache.set(cacheKey,value);return copy(value);}
  const shift=(1.54/5.2)*(s.legs-1),short=['tee','raglan','uniform','overalls','sailor','apron'].includes(kind),long=['coat','raincoat'].includes(kind);
- const ease={tee:.016,raglan:.019,hoodie:.044,hoodieUp:.044,pajamas:.028,spacesuit:.046,suit:.034,coat:.062,uniform:.018,schoolVest:.047,dressShirt:.012,prison:.028,sweater:.040,cardigan:.033,overalls:.018,raincoat:.055,puffer:.070,sailor:.025,apron:.018,varsity:.047}[kind]??.02;
+ const ease={tee:.016,raglan:.019,hoodie:.044,hoodieUp:.044,pajamas:.028,spacesuit:.046,suit:.034,coat:.062,uniform:.018,schoolVest:.047,dressShirt:.012,prison:.028,sweater:.040,cardigan:.033,overalls:.018,raincoat:.055,puffer:.070,sailor:.025,apron:.018,varsity:.047,santa:.050}[kind]??.02;
  const ribbed=['hoodie','hoodieUp','sweater','varsity'].includes(kind);
  const profile=[[long?.39:.19+ease,Math.min(hem,.235)],[long?.376:.254+ease*(ribbed?.65:1),.25],[long?.353:.310+ease,.34],[long?.348:.306+ease,.46],[long?.319:.275+ease,.67],[long?.277:.215+ease,.838],[.15+ease*.7,.917],[.115+ease*.7,.945]];
  const slopes=profile.slice(1).map((p,i)=>(p[0]-profile[i][0])/(p[1]-profile[i][1])),tangents=profile.map((_,i)=>i===0?0:i===profile.length-1?slopes.at(-1):slopes[i-1]*slopes[i]<=0?0:2/(1/slopes[i-1]+1/slopes[i]));

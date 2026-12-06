@@ -17,7 +17,8 @@ export const clothingStyles=[
  style('puffer','패딩','#b6c1d4','#e7e5e3','#74849c'),
  style('sailor','세일러복','#e9e9df','#7d91a3','#c29b9e'),
  style('apron','앞치마','#cca8a5','#eee4d2','#916967'),
- style('varsity','야구점퍼','#94a8a1','#ffffff','#647c76')
+ style('varsity','야구점퍼','#94a8a1','#ffffff','#647c76'),
+ style('santa','산타 옷','#c8706a','#f6efe2','#5b5560')
 ];
 export const clothingOptions=[['none','옷 없음'],...clothingStyles.map(s=>[s.id,s.label])];
 export function clothingPatch(id){return{clothing:id,...(clothingStyles.find(s=>s.id===id)?.colors??{})};}

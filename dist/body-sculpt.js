@@ -29,7 +29,7 @@ export function bodyGeometry(key,s){
  for(const original of geometries){
   let g=original.toNonIndexed();original.dispose();
   const clothed=s.clothing&&s.clothing!=='none';if(clothed&&key===3){g.dispose();continue;}
-  if([12,15].includes(key)&&['pajamas','spacesuit','suit','uniform','prison','overalls'].includes(s.clothing)){
+  if([12,15].includes(key)&&['pajamas','spacesuit','suit','uniform','prison','overalls','santa'].includes(s.clothing)){
    // Keep the visible foot and an overlap inside the cuff. Covered upper skin
    // otherwise pierces narrower hips and the cloth's seated-pose blend.
    const cut=((s.clothing==='uniform'?.165:.08)+.018)*s.legs,source=g,values=[],faceNormals=[],texcoords=[];

@@ -3,6 +3,7 @@ import {createDessertBase} from './dessert-bases.js';
 import * as T from './vendor/three.module.js';
 import {addClothing} from './clothing.js';
 import {addProps} from './props.js';
+import {addChristmasParts} from './christmas-parts.js';
 import {sourceModel} from './source-base.js';
 import {boneDefs} from './avatar.js';
 import {addGlasses} from './glasses.js';
@@ -29,6 +30,7 @@ export function buildSourceAvatar(s){const root=new T.Group();root.name='PixelPa
  addAnimalEars(bones[5],s,headOrigin,sculpt.surface);addTail(bones[2],s);addExtras(bones[5],bones[3],s,headOrigin,sculpt.surface);addTufts(bones[5],s,headOrigin,sculpt.surface,bones[3]);
  addClothing(root,bones,s,skeleton,headOrigin,sculpt.surface);
  addProps(bones[5],bones[3],bones,s,headOrigin,sculpt.surface,sculpt.geometry);
+ addChristmasParts(bones,s,headOrigin,sculpt.surface);
  if(s.halo){root.updateMatrixWorld(true);let crest=new T.Box3().setFromObject(face).max.y;for(const child of bones[5].children)if(['AnimalEars','Hat','Tufts'].includes(child.name))crest=Math.max(crest,new T.Box3().setFromObject(child).max.y);const ring=new T.Mesh(new T.TorusGeometry(.43,.029,8,28),new T.MeshStandardMaterial({color:s.haloColor,roughness:.6}));ring.material.userData.colorSetting='haloColor';ring.name='Halo';ring.userData.role='halo';ring.position.set(0,crest-absolute[5].y+.14,.03);ring.rotation.x=Math.PI/2;bones[5].add(ring);}
  if(!s.shading){const flat=new Map();root.traverse(o=>{if(!o.isMesh)return;o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);o.castShadow=false;});function convert(m){if(!flat.has(m))flat.set(m,new T.MeshBasicMaterial({color:m.color,map:m.map,side:m.side,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,depthWrite:m.depthWrite,depthTest:m.depthTest}));flat.get(m).userData={...m.userData};return flat.get(m);}}
  if(s.bellySeparate){const patch=new T.Mesh(new T.SphereGeometry(1,10,6),s.shading?new T.MeshStandardMaterial({color:s.bellyColor,roughness:.95}):new T.MeshBasicMaterial({color:s.bellyColor}));patch.material.userData.colorSetting='bellyColor';patch.position.set(0,-.025,.245);patch.scale.set(.20*s.body,.245,.026);bones[3].add(patch);}

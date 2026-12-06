@@ -35,7 +35,7 @@ function entry(a){
  let e=cache.get(a);if(e)return e;
  const s=a.root.userData.pixelPals.state,body=a.root.getObjectByName('SculptedBody'),bounds=headBounds(a),radius=(bounds.max.x-bounds.min.x)*.39,top=bounds.min.y+.035,height=top-.025;
  const cone=makeCone(s,radius,height);cone.position.y=.025;a.root.add(cone);
- const hidden=[];a.root.traverse(o=>{if(o.name==='Clothing'||o.name==='Accessory-tail'||o.name==='Accessory-bodyCostume'||o.name==='Accessory-mug'||o.name==='Accessory-guitar'||o.name==='Accessory-laptop'||o.name==='Accessory-syringe'||o.parent===a.bones[3]&&o.isMesh||o.parent===body&&o.userData.outline)hidden.push([o,o.visible]);});
+ const hidden=[];a.root.traverse(o=>{if(o.name==='Clothing'||o.name==='Accessory-tail'||o.name==='Accessory-bodyCostume'||o.name==='Accessory-mug'||o.name==='Accessory-guitar'||o.name==='Accessory-laptop'||o.name==='Accessory-syringe'||o.name==='Accessory-scarf'||o.parent===a.bones[3]&&o.isMesh||o.parent===body&&o.userData.outline)hidden.push([o,o.visible]);});
  e={body,original:body.geometry,arms:armGeometry(body.geometry),cone,radius,top,hidden};cache.set(a,e);return e;
 }
 export function resetIceCreamMotion(a){

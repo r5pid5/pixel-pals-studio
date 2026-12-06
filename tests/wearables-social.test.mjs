@@ -9,8 +9,8 @@ const context={clearRect(){},quadraticCurveTo(){},fillRect(){},drawImage(){},beg
 globalThis.document={createElement(){return{width:0,height:0,getContext:()=>context};}};
 const {Parser}=createRequire(import.meta.url)('../dist/vendor/mmdparser.cjs');
 function finite(a){a.root.updateMatrixWorld(true);a.root.traverse(o=>{if(!o.isMesh)return;for(const attr of Object.values(o.geometry.attributes))assert.ok([...attr.array].every(Number.isFinite),o.name);if(o.isSkinnedMesh){o.skeleton.update();const p=o.geometry.attributes.position;for(let i=0;i<p.count;i+=47)assert.ok(o.applyBoneTransform(i,new T.Vector3().fromBufferAttribute(p,i)).toArray().every(Number.isFinite),o.name);}});}
-test('all 18 clothes follow the body rig, remain finite across poses and serialize to independently parsed PMX',()=>{
- assert.equal(clothingStyles.length,18);
+test('all 19 clothes follow the body rig, remain finite across poses and serialize to independently parsed PMX',()=>{
+ assert.equal(clothingStyles.length,19);
  for(const style of clothingStyles){const s=validateState({...defaults,...clothingPatch(style.id),detail:'verylow'},defaults),a=buildAvatar(s),group=a.root.getObjectByName('Clothing');assert.ok(group,style.id);assert.ok(group.children.every(o=>o.isSkinnedMesh));for(const mesh of group.children){assert.equal(mesh.skeleton,a.face.skeleton);const w=mesh.geometry.attributes.skinWeight;for(let i=0;i<w.count;i++)assert.ok(Math.abs(w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i)-1)<1e-5);}
   for(const motion of ['wave','walk','picnicDrink','musicListen']){poseAvatar(a,motion,.7);finite(a);}
   const data=collectModel(a),bytes=exportPMX(a,s).bytes,parsed=new Parser().parsePmx(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),true);assert.equal(parsed.metadata.vertexCount,data.vertices.length/3);assert.ok(data.vertices.every(Number.isFinite));disposeAvatar(a);
