@@ -134,7 +134,7 @@ function within(a,index,target,max){
 function blendHand(a,index,target,weight,bend=1,max=1.4){
  if(weight<=.001)return;
  const chain=[a.bones[index],a.bones[index+1],a.bones[index+2]],before=chain.map(o=>[o.position.clone(),o.quaternion.clone()]);
- a.root.updateMatrixWorld(true);hand(a,index,within(a,index,target,max),bend);
+ hand(a,index,within(a,index,target,max),bend);
  if(weight<.999)chain.forEach((o,i)=>{o.position.lerpVectors(before[i][0],o.position,weight);o.quaternion.copy(before[i][1].slerp(o.quaternion,weight));});
 }
 

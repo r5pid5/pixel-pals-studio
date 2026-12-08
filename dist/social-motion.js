@@ -54,21 +54,26 @@ function restoreProps(a){for(const g of cache.get(a)?.values()??[])g.visible=fal
 export const hideMotionProps=restoreProps;
 // Two-bone hand aiming keeps the prop, wrist and soft arm connected. Chibi
 // arms stretch only as far as their target needs, then reset on the next pose.
+// Only the arm chain moves while aiming, so after one full refresh in hand()
+// each step refreshes just that arm: the same matrices at a fraction of the
+// cost, which keeps a ten-friend stage smooth.
 function aimWrist(a,index,target,bend=1){
- const arm=a.bones[index],elbow=a.bones[index+1],wrist=a.bones[index+2];a.root.updateMatrixWorld(true);
+ const arm=a.bones[index],elbow=a.bones[index+1],wrist=a.bones[index+2];arm.updateMatrixWorld(true);
  const start=arm.getWorldPosition(new T.Vector3()),d=target.clone().sub(start),distance=d.length();if(distance<.001)return;d.normalize();
  const worldScale=arm.getWorldScale(new T.Vector3()).x;let l1=elbow.userData.restPosition.length()*worldScale,l2=wrist.userData.restPosition.length()*worldScale;const stretch=Math.max(1,(distance+.008*worldScale)/(l1+l2));elbow.position.copy(elbow.userData.restPosition).multiplyScalar(stretch);wrist.position.copy(wrist.userData.restPosition).multiplyScalar(stretch);l1*=stretch;l2*=stretch;
  const along=T.MathUtils.clamp((distance*distance+l1*l1-l2*l2)/(2*distance),0,l1),height=Math.sqrt(Math.max(0,l1*l1-along*along));
  const pole=(Array.isArray(bend)?new T.Vector3(...bend):new T.Vector3(index===7?.90:-.90,-.65,.15*bend)).applyQuaternion(a.root.getWorldQuaternion(new T.Quaternion())),perp=pole.addScaledVector(d,-pole.dot(d)).normalize();
  const joint=start.clone().addScaledVector(d,along).addScaledVector(perp,height),local=arm.parent.worldToLocal(joint.clone()).sub(arm.position);
- arm.quaternion.setFromUnitVectors(elbow.userData.restPosition.clone().normalize(),local.normalize());a.root.updateMatrixWorld(true);
- const aim=elbow.parent.worldToLocal(target.clone()).sub(elbow.position);elbow.quaternion.setFromUnitVectors(wrist.userData.restPosition.clone().normalize(),aim.normalize());a.root.updateMatrixWorld(true);
+ arm.quaternion.setFromUnitVectors(elbow.userData.restPosition.clone().normalize(),local.normalize());arm.updateMatrixWorld(true);
+ const aim=elbow.parent.worldToLocal(target.clone()).sub(elbow.position);elbow.quaternion.setFromUnitVectors(wrist.userData.restPosition.clone().normalize(),aim.normalize());arm.updateMatrixWorld(true);
  return wrist;
 }
 export function handCenter(a,index){const s=a.root.userData.pixelPals.state,bind=new T.Vector3((index===7?1:-1)*handBindX(s),.494+(1.54/5.2)*(s.legs-1),.03),offset=bind.applyMatrix4(a.face.skeleton.boneInverses[index+2]);return a.bones[index+2].localToWorld(offset);}
 export function hand(a,index,target,bend=1){
  const s=a.root.userData.pixelPals.state,bind=new T.Vector3((index===7?1:-1)*handBindX(s),.494+(1.54/5.2)*(s.legs-1),.03),offset=bind.applyMatrix4(a.face.skeleton.boneInverses[index+2]),wrist=a.bones[index+2];
- for(let i=0;i<6;i++){a.root.updateMatrixWorld(true);const delta=wrist.localToWorld(offset.clone()).sub(wrist.getWorldPosition(new T.Vector3()));aimWrist(a,index,target.clone().sub(delta),bend);}
+ a.root.updateMatrixWorld(true);
+ for(let i=0;i<6;i++){a.bones[index].updateMatrixWorld(true);const delta=wrist.localToWorld(offset.clone()).sub(wrist.getWorldPosition(new T.Vector3()));aimWrist(a,index,target.clone().sub(delta),bend);}
+ a.root.updateMatrixWorld(true);
  return wrist;
 }
 // Character-relative hand targets follow the rig's support elevation. The
