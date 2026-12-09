@@ -20,7 +20,7 @@ import {speciesTails} from './options.js';
 import {motionNames,motionSymbols} from './motions.js';
 import {lyingMotions,sleepFootprint} from './sleep-motion.js';
 import {applyAccessoryTransforms} from './accessory-transforms.js';
-import {updateAvatarColors,faceSettings} from './colors.js';
+import {updateAvatarColors,faceSettings,paintsFaceOnly} from './colors.js';
 applyIcons();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let dirty=true,lastRender=0;
@@ -49,7 +49,7 @@ function setState(patch,{saveHistory=true}={}){
  if(changed.includes('motion')&&externalMotion)clearMotion(false);
  syncUI();
  if(mainChanges.length){
-  if(avatar&&!renderQueued&&mainChanges.every(key=>sceneSettings.has(key)||key.endsWith('Color')||faceSettings.has(key)||['name','accessoryTransforms'].includes(key))){
+  if(avatar&&!renderQueued&&mainChanges.every(key=>sceneSettings.has(key)||key.endsWith('Color')||paintsFaceOnly(key,state)||['name','accessoryTransforms'].includes(key))){
    updateAvatarColors(avatar,state,mainChanges);
    if(mainChanges.some(key=>['filter','shading','shadeStrength','shadows','floor'].includes(key)))applyFilter();
    if(mainChanges.includes('accessoryTransforms'))applyAccessoryTransforms(avatar,state);

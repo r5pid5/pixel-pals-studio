@@ -3,6 +3,9 @@ import {paintHeadTexture} from './head-texture.js';
 import {updateMotionPropColors} from './social-motion.js';
 import {resetSleepMotion} from './sleep-motion.js';
 export const faceSettings=new Set(['shadeOpacity','shadeSoftness','shadeY','patternX','patternY','patternWidth','patternHeight','lashX','lashY','lashSize','lashTilt','expression','rightExpression','independentEyes','oddEyes','mouth','eyeSize','eyeY','eyeSpacing','eyeStretch','eyeTilt','eyelashes','eyebrow','eyebrowSize','eyebrowY','eyebrowGap','muzzle','muzzleSize','facePattern','faceDeco','faceDecorations','blush','blushStyle','blushSize','blushOpacity','dots','scars']);
+// Eye size and placement only repaint the face, unless an eye patch sits on
+// the eyes: then the patch is rebuilt so it follows them.
+export const paintsFaceOnly=(key,s)=>faceSettings.has(key)&&!(s.eyePatch&&s.eyePatch!=='none'&&['eyeSize','eyeY','eyeSpacing'].includes(key));
 const headColors=new Set(['shadeColor','bodyColor','earColor','eyeColor','rightEyeColor','mouthColor','muzzleColor','patternColor','blushColor','eyebrowColor','faceDecoColor','whiskerColor']);
 export function updateAvatarColors(avatar,s,changed=Object.keys(s)){
  resetIceCreamMotion(avatar);resetSleepMotion(avatar);

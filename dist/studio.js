@@ -2,7 +2,7 @@ import {createSharedBlanket} from './social-motion.js';
 import {createChristmasStage,arrangeChristmasStage} from './christmas-motion.js';
 import {createGrassPatch,sleepMotions,sleepFootprint} from './sleep-motion.js';
 import {motionNames} from './motions.js';
-import {updateAvatarColors,faceSettings} from './colors.js';
+import {updateAvatarColors,paintsFaceOnly} from './colors.js';
 import {applyAccessoryTransforms} from './accessory-transforms.js';
 import * as T from './vendor/three.module.js';
 import {facetMesh} from './surface.js';
@@ -31,7 +31,7 @@ export function editMainCharacter(){setEnabled(false);}
 export function updateStudioActor(actor,state,changed){
  if(!actors.includes(actor))return;
  actor.state=structuredClone(state);
- if(!pendingRebuilds.has(actor)&&changed.every(key=>key.endsWith('Color')||faceSettings.has(key)||['name','accessoryTransforms'].includes(key))){
+ if(!pendingRebuilds.has(actor)&&changed.every(key=>key.endsWith('Color')||paintsFaceOnly(key,actor.state)||['name','accessoryTransforms'].includes(key))){
   updateAvatarColors(actor.avatar,actor.state,changed);
   if(changed.includes('accessoryTransforms'))applyAccessoryTransforms(actor.avatar,actor.state);
  }else{

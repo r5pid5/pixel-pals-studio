@@ -7,6 +7,7 @@ import {addChristmasParts} from './christmas-parts.js';
 import {sourceModel} from './source-base.js';
 import {boneDefs} from './avatar.js';
 import {addGlasses} from './glasses.js';
+import {addEyePatch} from './eye-patch.js';
 import {characterHead} from './head-sculpt.js';
 import {facetMesh} from './surface.js';
 import {mergedBody} from './merged-body.js';
@@ -26,6 +27,7 @@ export function buildSourceAvatar(s){const root=new T.Group();root.name='PixelPa
  const body=new T.SkinnedMesh(mergedBody(s,s.armSeparate),s.armSeparate?[fur,arm]:fur);body.name='SculptedBody';body.castShadow=true;root.add(body);body.bind(skeleton);
  const headOrigin=sourcePositions[5].toArray();const sculpt=characterHead(s.clothing==='hoodieUp'&&s.hoodEarMode!=='outside'&&['cat','fox','wolf'].includes(s.species)?{...s,species:'none'}:s,headOrigin,shift+.10);face=new T.SkinnedMesh(sculpt.geometry,sculpt.material);face.name='SculptedHead';face.castShadow=true;root.add(face);face.bind(skeleton);materials.push(sculpt.material);
  if(s.glasses)addGlasses(bones[5],s,{y:.07,z:.18});
+ addEyePatch(bones[5],s,headOrigin,sculpt.surface);
  if(s.headset)addHeadset(bones[5],s,headOrigin,sculpt.surface);
  addAnimalEars(bones[5],s,headOrigin,sculpt.surface);addTail(bones[2],s);addExtras(bones[5],bones[3],s,headOrigin,sculpt.surface);addTufts(bones[5],s,headOrigin,sculpt.surface,bones[3]);
  addClothing(root,bones,s,skeleton,headOrigin,sculpt.surface);
