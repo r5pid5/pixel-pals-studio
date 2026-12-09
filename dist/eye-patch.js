@@ -88,10 +88,9 @@ export function addEyePatch(head,s,origin,surface){
   if(['oval','triangle','square'].includes(style)){
    const outline=style==='oval'?ellipse(ex,ey,.275*k,.245*k):style==='triangle'?rounded([[ex-.32*k,ey+.20*k],[ex+.32*k,ey+.20*k],[ex,ey-.31*k]],.08*k):rounded([[ex-.28*k,ey-.22*k],[ex+.28*k,ey-.22*k],[ex+.28*k,ey+.22*k],[ex-.28*k,ey+.22*k]],.07*k);
    mesh('EyePatchPad'+tag,()=>padGeometry(surface,origin,outline,{lift:.012,thick:.024,dome:.014,anchor:[ex,ey]}));
-   // Strings: one across the forehead, plus a lower one round the back for two-string patches.
+   // One string loop: up across the forehead and out past the ear on the patch side.
    const upper=style==='square'?.13*k:style==='triangle'?.08*k:0;
    mesh('EyePatchStrap'+tag,()=>bandGeometry(surface,origin,{center:[0,ey+upper,0],through:[ex,ey+upper,front(ex,ey+upper)],tilt:lean*(style==='square'?.32:.52),width:.035,thick:.012,lift:.006}));
-   if(style!=='oval')mesh('EyePatchStrapBack'+tag,()=>bandGeometry(surface,origin,{center:[0,ey-.07*k,0],through:[ex,ey-.07*k,front(ex,ey-.07*k)],tilt:-lean*.08,width:.035,thick:.012,lift:.006,from:side<0?-Math.PI:0,to:side<0?0:Math.PI,samples:40}));
   }
   if(style==='medical'){
    // A quilted gauze pad (eyePatchColor) on a thin elastic round the head.
